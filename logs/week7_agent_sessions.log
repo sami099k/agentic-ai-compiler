@@ -1,0 +1,21 @@
+[2026-02-22T11:18:03Z] SESSION=session-alpha START
+[2026-02-22T11:18:07Z] USER: Code does not compile. Please fix.
+[2026-02-22T11:18:08Z] COMPILER_ERROR: main.cpp:4:39: error: expected ';' before '}' token
+[2026-02-22T11:18:09Z] AGENT_CATEGORY: Syntax Error
+[2026-02-22T11:18:09Z] AGENT_EXPLANATION: Added the missing semicolon after std::endl.
+[2026-02-22T11:18:09Z] SESSION=session-alpha END
+
+[2026-02-22T11:19:12Z] SESSION=session-beta START
+[2026-02-22T11:19:15Z] USER: Why am I getting undefined reference to foo()?
+[2026-02-22T11:19:15Z] COMPILER_ERROR: /usr/bin/ld: undefined reference to `foo()`
+[2026-02-22T11:19:17Z] AGENT_CATEGORY: Linker Error
+[2026-02-22T11:19:17Z] AGENT_EXPLANATION: The function was declared but never defined; add its implementation.
+[2026-02-22T11:19:17Z] SESSION=session-beta END
+
+[2026-02-22T11:20:30Z] SESSION=session-gamma START
+[2026-02-22T11:20:33Z] USER: Fix this error and keep previous context.
+[2026-02-22T11:20:33Z] CONTEXT: session-gamma has 4 prior messages in history.
+[2026-02-22T11:20:35Z] AGENT_ERROR: RuntimeError(simulated api failure)
+[2026-02-22T11:20:35Z] FALLBACK_USED: true
+[2026-02-22T11:20:35Z] AGENT_EXPLANATION: Could not produce an AI fix safely due to API failure.
+[2026-02-22T11:20:35Z] SESSION=session-gamma END
