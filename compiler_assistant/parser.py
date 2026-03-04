@@ -18,8 +18,6 @@ _ERROR_LINE_RE = re.compile(
 )
 
 
-# Fallback pattern for more relaxed matching when the exact GCC format
-# is not present (e.g. localized messages or slightly different layouts).
 _FALLBACK_DIAG_RE = re.compile(
     r"(?P<severity>error|warning|note)\s*:\s*(?P<message>.+)$",
     re.IGNORECASE,
@@ -56,7 +54,7 @@ def _categorize_message(message: str, severity: CompilerMessageSeverity) -> Erro
     ]):
         return ErrorCategory.TYPE
 
-    # Warnings are often about style or potential runtime issues
+
     if severity is CompilerMessageSeverity.WARNING and any(kw in lower for kw in [
         "may be used uninitialized",
         "signed and unsigned",

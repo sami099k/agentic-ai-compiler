@@ -9,7 +9,7 @@ from uuid import uuid4
 @dataclass
 class ConversationMessage:
     role: str
-    content: str
+    content: str      
     timestamp: str = field(
         default_factory=lambda: datetime.now(timezone.utc).isoformat(timespec="seconds")
     )
